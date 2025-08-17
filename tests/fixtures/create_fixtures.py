@@ -1,28 +1,28 @@
-#!/usr/bin/env python3
+from pathlib import Path
+
+import docx
+import openpyxl
 import pymupdf
 from pptx import Presentation
 from pptx.util import Inches
-import docx
-import openpyxl
-from pathlib import Path
 
 
 def create_pdf_fixture():
     doc = pymupdf.open()
+    assert isinstance(doc, pymupdf.Document)
 
-    page1 = doc.new_page()
+    page1 = doc.new_page()  # type: ignore[attr-defined]
     page1.insert_text(
         (72, 72), "Sample PDF Document\n\nThis is page 1 content.\nWith multiple lines."
     )
 
-    page2 = doc.new_page()
+    page2 = doc.new_page()  # type: ignore[attr-defined]
     page2.insert_text(
         (72, 72), "Page 2 Header\n\nThis is the second page.\nIt has different content."
     )
 
     doc.save("sample.pdf")
     doc.close()
-    print("Created sample.pdf")
 
 
 def create_pptx_fixture():
@@ -57,7 +57,6 @@ def create_pptx_fixture():
     table.cell(2, 2).text = "Row 2 Col 3"
 
     prs.save("sample.pptx")
-    print("Created sample.pptx")
 
 
 def create_docx_fixture():
@@ -84,7 +83,6 @@ def create_docx_fixture():
     doc.add_paragraph("\nFinal paragraph after the table.")
 
     doc.save("sample.docx")
-    print("Created sample.docx")
 
 
 def create_excel_fixture():
@@ -117,7 +115,6 @@ def create_excel_fixture():
     ws2["C3"] = 150
 
     wb.save("sample.xlsx")
-    print("Created sample.xlsx")
 
 
 if __name__ == "__main__":
@@ -130,5 +127,3 @@ if __name__ == "__main__":
     create_pptx_fixture()
     create_docx_fixture()
     create_excel_fixture()
-
-    print("\nAll fixtures created successfully!")

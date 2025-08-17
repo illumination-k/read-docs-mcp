@@ -1,5 +1,8 @@
-import pytest
 from pathlib import Path
+
+import pytest
+from pptx import Presentation
+
 from src.read_docs_mcp.reader.pptx import PPTXReader
 
 
@@ -60,15 +63,13 @@ def test_pptx_reader_invalid_file_type(pptx_reader, tmp_path):
     invalid_file = tmp_path / "test.txt"
     invalid_file.write_text("This is not a PPTX")
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(ValueError, match="File is not a PPTX") as exc_info:
         pptx_reader.read(invalid_file)
 
     assert "File is not a PPTX" in str(exc_info.value)
 
 
 def test_pptx_reader_empty_presentation(pptx_reader, tmp_path):
-    from pptx import Presentation
-
     empty_pptx = tmp_path / "empty.pptx"
     prs = Presentation()
     prs.save(str(empty_pptx))

@@ -1,5 +1,8 @@
-import pytest
 from pathlib import Path
+
+import pymupdf
+import pytest
+
 from src.read_docs_mcp.reader.pdf import PDFReader
 
 
@@ -55,18 +58,17 @@ def test_pdf_reader_invalid_file_type(pdf_reader, tmp_path):
     invalid_file = tmp_path / "test.txt"
     invalid_file.write_text("This is not a PDF")
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(ValueError, match="File is not a PDF") as exc_info:
         pdf_reader.read(invalid_file)
 
     assert "File is not a PDF" in str(exc_info.value)
 
 
 def test_pdf_reader_empty_pdf(pdf_reader, tmp_path):
-    import pymupdf
-
     empty_pdf = tmp_path / "empty.pdf"
     doc = pymupdf.open()
-    doc.new_page()
+    assert isinstance(doc, pymupdf.Document)
+    doc.new_page()  # type: ignore[attr-defined]
     doc.save(str(empty_pdf))
     doc.close()
 

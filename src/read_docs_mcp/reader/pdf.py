@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import pymupdf
 
 from .base import IReader
@@ -7,10 +8,12 @@ from .base import IReader
 class PDFReader(IReader):
     def _read(self, path: Path) -> str:
         if not path.exists():
-            raise FileNotFoundError(f"PDF file not found: {path}")
+            msg = f"PDF file not found: {path}"
+            raise FileNotFoundError(msg)
 
-        if not path.suffix.lower() == ".pdf":
-            raise ValueError(f"File is not a PDF: {path}")
+        if path.suffix.lower() != ".pdf":
+            msg = f"File is not a PDF: {path}"
+            raise ValueError(msg)
 
         with pymupdf.open(str(path)) as doc:
             text_content = []

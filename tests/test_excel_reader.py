@@ -1,5 +1,8 @@
-import pytest
 from pathlib import Path
+
+import openpyxl
+import pytest
+
 from src.read_docs_mcp.reader.excel import ExcelReader
 
 
@@ -74,7 +77,7 @@ def test_excel_reader_invalid_file_type(excel_reader, tmp_path):
     invalid_file = tmp_path / "test.txt"
     invalid_file.write_text("This is not an Excel file")
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(ValueError, match="File is not an Excel document") as exc_info:
         excel_reader.read(invalid_file)
 
     assert "File is not an Excel document" in str(exc_info.value)
@@ -84,15 +87,15 @@ def test_excel_reader_legacy_xls_format(excel_reader, tmp_path):
     legacy_file = tmp_path / "test.xls"
     legacy_file.write_text("Legacy xls content")
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(
+        ValueError, match="Legacy .xls format is not supported"
+    ) as exc_info:
         excel_reader.read(legacy_file)
 
     assert "Legacy .xls format is not supported" in str(exc_info.value)
 
 
 def test_excel_reader_empty_workbook(excel_reader, tmp_path):
-    import openpyxl
-
     empty_excel = tmp_path / "empty.xlsx"
     wb = openpyxl.Workbook()
     wb.save(str(empty_excel))
@@ -103,8 +106,6 @@ def test_excel_reader_empty_workbook(excel_reader, tmp_path):
 
 
 def test_excel_reader_xlsm_format(excel_reader, tmp_path):
-    import openpyxl
-
     xlsm_file = tmp_path / "test.xlsm"
     wb = openpyxl.Workbook()
     ws = wb.active

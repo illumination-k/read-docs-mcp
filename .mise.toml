@@ -4,7 +4,7 @@ dprint = "latest"
 uv = "0.7"
 
 [tasks.fmt]
-run = ["dprint fmt", "uv run ruff format ."]
+run = ["dprint fmt", "uv run ruff format .", "uv run ruff check . --fix"]
 
 [tasks.lint]
 run = [

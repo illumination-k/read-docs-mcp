@@ -1,5 +1,4 @@
 import abc
-
 from pathlib import Path
 
 
@@ -26,4 +25,3 @@ class IReader(abc.ABC):
         :param path: The path to the document.
         :return: The content of the document as a string.
         """
-        pass

@@ -1,5 +1,8 @@
-import pytest
 from pathlib import Path
+
+import docx
+import pytest
+
 from src.read_docs_mcp.reader.doc import DOCXReader
 
 
@@ -60,7 +63,7 @@ def test_docx_reader_invalid_file_type(docx_reader, tmp_path):
     invalid_file = tmp_path / "test.txt"
     invalid_file.write_text("This is not a DOCX")
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(ValueError, match="File is not a Word document") as exc_info:
         docx_reader.read(invalid_file)
 
     assert "File is not a Word document" in str(exc_info.value)
@@ -70,15 +73,15 @@ def test_docx_reader_legacy_doc_format(docx_reader, tmp_path):
     legacy_file = tmp_path / "test.doc"
     legacy_file.write_text("Legacy doc content")
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(
+        ValueError, match="Legacy .doc format is not supported"
+    ) as exc_info:
         docx_reader.read(legacy_file)
 
     assert "Legacy .doc format is not supported" in str(exc_info.value)
 
 
 def test_docx_reader_empty_document(docx_reader, tmp_path):
-    import docx
-
     empty_docx = tmp_path / "empty.docx"
     doc = docx.Document()
     doc.save(str(empty_docx))
