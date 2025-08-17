@@ -11,7 +11,7 @@ dependencies = [
   "mcp>=1.13.0",
   "openpyxl>=3.1.5",
   "pymupdf>=1.26.3",
-  "python-docs>=0.1.0",
+  "python-docx>=1.2.0",
   "python-pptx>=1.0.2",
 ]
 
@@ -21,6 +21,12 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
+  "pytest>=8.4.1",
   "ruff>=0.12.9",
   "ty>=0.0.1a18",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]

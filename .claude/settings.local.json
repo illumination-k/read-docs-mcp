@@ -32,7 +32,9 @@
       "Bash(gh pr list:*)",
       "Bash(dprint fmt:*)",
       "Bash(tree:*)",
-      "Bash(cargo:*)"
+      "Bash(cargo:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run pytest:*)"
     ],
     "deny": []
   }
