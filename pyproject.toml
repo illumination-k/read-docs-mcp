@@ -1,0 +1,26 @@
+[project]
+name = "read-docs-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+  { name = "illumination-k", email = "skawamura27@preferred.jp" },
+]
+requires-python = ">=3.13"
+dependencies = [
+  "mcp>=1.13.0",
+  "openpyxl>=3.1.5",
+  "pymupdf>=1.26.3",
+  "python-docs>=0.1.0",
+  "python-pptx>=1.0.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+  "ruff>=0.12.9",
+  "ty>=0.0.1a18",
+]

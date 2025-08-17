@@ -1,0 +1,14 @@
+[tools]
+pre-commit = "latest"
+dprint = "latest"
+uv = "0.7"
+
+[tasks.fmt]
+run = ["dprint fmt", "uv run ruff format ."]
+
+[tasks.lint]
+run = [
+  "dprint check",
+  "uv run ruff check .",
+  "uv run ty check .",
+]

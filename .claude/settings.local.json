@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cargo test:*)",
+      "Bash(git add:*)",
+      "Bash(mkdir:*)",
+      "Bash(mise r lint:*)",
+      "Bash(mise r:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(cargo fmt:*)",
+      "Bash(dprint check:*)",
+      "Bash(gh run view:*)",
+      "Bash(test:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(gh issue create:*)",
+      "Bash(find:*)",
+      "Bash(gh issue view:*)",
+      "Bash(rg:*)",
+      "Bash(ls:*)",
+      "Bash(cargo doc:*)",
+      "WebFetch(domain:crates.io)",
+      "WebFetch(domain:docs.rs)",
+      "Bash(grep:*)",
+      "Bash(wasm-pack build:*)",
+      "Bash(node test_wasm.js)",
+      "Bash(gh run list:*)",
+      "Bash(node:*)",
+      "Bash(pnpm run test:*)",
+      "Bash(pnpm run check:*)",
+      "Bash(chmod:*)",
+      "Bash(gh pr list:*)",
+      "Bash(dprint fmt:*)",
+      "Bash(tree:*)",
+      "Bash(cargo:*)"
+    ],
+    "deny": []
+  }
+}
